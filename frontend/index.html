@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sky="clear">
+  <main class="app">
+    <header>
+      <h1>Weather Check</h1>
+      <form id="search-form">
+        <input id="city-input" type="text" placeholder="Search a city, e.g. Chennai" autocomplete="off" required>
+        <button type="submit">Get weather</button>
+      </form>
+    </header>
+
+    <p id="message" class="message" role="status">Search for a city to see its weather.</p>
+
+    <section id="current" class="current" hidden>
+      <div class="temp-block">
+        <p id="place" class="place"></p>
+        <p id="temp" class="temp"></p>
+        <p id="conditions" class="conditions"></p>
+      </div>
+      <dl class="stats">
+        <div><dt>Feels like</dt><dd id="feels"></dd></div>
+        <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+        <div><dt>Wind</dt><dd id="wind"></dd></div>
+        <div><dt>Pressure</dt><dd id="pressure"></dd></div>
+      </dl>
+    </section>
+
+    <section id="forecast-section" hidden>
+      <h2>Next 5 days</h2>
+      <ul id="forecast" class="forecast"></ul>
+    </section>
+
+    <section class="panels">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent searches <span class="tag">MySQL</span></h2>
+          <button id="clear-history" class="link-btn" type="button">Clear</button>
+        </div>
+        <ul id="history" class="list"><li class="empty">No searches yet.</li></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>API request log <span class="tag">MongoDB</span></h2>
+        </div>
+        <p id="log-total" class="log-total"></p>
+        <ul id="logs" class="list"><li class="empty">No requests logged yet.</li></ul>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

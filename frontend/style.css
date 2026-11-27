@@ -1,0 +1,82 @@
+:root {
+  --ink: #12202e;
+  --ink-soft: #46586a;
+  --paper: rgba(255, 255, 255, 0.72);
+  --line: rgba(18, 32, 46, 0.14);
+  --accent: #0b5cad;
+  --sky-from: #8fd0ff;
+  --sky-to: #e9f6ff;
+}
+body[data-sky="clear"]  { --sky-from: #5ab8ff; --sky-to: #fff3c4; }
+body[data-sky="cloudy"] { --sky-from: #a9b8c8; --sky-to: #e8edf2; }
+body[data-sky="rain"]   { --sky-from: #6f8aa3; --sky-to: #c5d3df; }
+body[data-sky="storm"]  { --sky-from: #4a5568; --sky-to: #a7b0c0; }
+body[data-sky="snow"]   { --sky-from: #cfe3f3; --sky-to: #fafcff; }
+body[data-sky="fog"]    { --sky-from: #b8bfc6; --sky-to: #eef0f2; }
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  font-family: "Sora", system-ui, sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--sky-from), var(--sky-to)) fixed;
+  transition: background 0.6s;
+}
+.app { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
+
+header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1rem; font-weight: 600; }
+
+form { display: flex; gap: 8px; flex: 1 1 340px; max-width: 480px; }
+input {
+  flex: 1; padding: 12px 14px; font: inherit; color: inherit;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--paper);
+}
+button {
+  padding: 12px 18px; font: inherit; font-weight: 600; color: #fff;
+  background: var(--ink); border: 0; border-radius: 10px; cursor: pointer;
+}
+button:hover { background: #1d3550; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.message { margin-top: 28px; color: var(--ink-soft); }
+.message.error { color: #a12020; font-weight: 600; }
+
+.current {
+  margin-top: 28px; display: flex; flex-wrap: wrap; gap: 32px;
+  justify-content: space-between; align-items: flex-end;
+}
+.place { font-size: 1.1rem; font-weight: 600; }
+.temp { font-size: clamp(4.5rem, 16vw, 8rem); font-weight: 300; line-height: 1; letter-spacing: -0.05em; }
+.conditions { font-size: 1.25rem; color: var(--ink-soft); margin-top: 4px; }
+
+.stats { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 12px 32px; }
+.stats dt { font-size: 0.8rem; color: var(--ink-soft); }
+.stats dd { font-size: 1.15rem; font-weight: 600; margin: 0; }
+
+#forecast-section { margin-top: 36px; }
+.forecast { list-style: none; padding: 0; margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.forecast li { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.forecast .day { font-weight: 600; }
+.forecast .cond { font-size: 0.85rem; color: var(--ink-soft); margin: 2px 0 8px; }
+.forecast .range { font-size: 1.05rem; font-weight: 600; }
+.forecast .rain { font-size: 0.8rem; color: var(--ink-soft); margin-top: 4px; }
+
+.panels { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.tag { font-size: 0.72rem; font-weight: 600; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft); }
+.link-btn { background: none; color: var(--accent); padding: 4px 6px; font-size: 0.85rem; }
+.link-btn:hover { background: none; text-decoration: underline; }
+.log-total { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 6px; }
+
+.list { list-style: none; padding: 0; }
+.list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.92rem; }
+.list li:first-child { border-top: 0; }
+.list .meta { color: var(--ink-soft); font-size: 0.82rem; white-space: nowrap; }
+.list .empty { color: var(--ink-soft); }
+.list button.city-link { background: none; color: var(--ink); padding: 0; text-align: left; font-weight: 600; }
+.list button.city-link:hover { background: none; text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
