@@ -1,6 +1,5 @@
 # Weather API Project
-
-A weather app built with **HTML, CSS, JavaScript, Python (Flask), MySQL and MongoDB**.
+A responsive weather forecasting web application developed using Python and Flask. The application integrates the OpenWeatherMap REST API to retrieve and display real-time weather information based on the user's city search.
 
 | Layer | Tech | Role |
 |---|---|---|
